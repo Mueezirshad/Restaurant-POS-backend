@@ -1,4 +1,4 @@
-const Order = require("../models/order");
+const order = require("../models/order");
 
 const createOrder = async (req, res) => {
   try {
@@ -11,7 +11,7 @@ const createOrder = async (req, res) => {
       paymentMethod,
     } = req.body;
 
-    const order = await Order.create({
+    const order = await order.create({
       orderNumber,
       items,
       subtotal,
@@ -35,7 +35,7 @@ const createOrder = async (req, res) => {
 
 const getOrders = async (req, res) => {
   try {
-    const orders = await Order.find().sort({ createdAt: -1 });
+    const orders = await order.find().sort({ createdAt: -1 });
 
     res.status(200).json({
       success: true,
