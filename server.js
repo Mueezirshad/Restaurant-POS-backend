@@ -30,3 +30,5 @@ app.get("/", (req, res) => {
     message: "Restaurant POS Backend Running",
   });
 });
+
+module.exports = app;
